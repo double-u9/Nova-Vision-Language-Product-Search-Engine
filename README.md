@@ -1,6 +1,6 @@
 # Nova Vision-Language Product Search Engine
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](./LICENSE)
 ![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite-61DAFB)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI-009688)
 ![Retrieval](https://img.shields.io/badge/Retrieval-CLIP%20%2B%20FAISS-orange)
@@ -375,4 +375,8 @@ That is expected on a fresh machine because Nova is setting up Python packages, 
 
 ## License
 
-This project is licensed under the [MIT License](./LICENSE).
+This project is licensed under the [GNU Affero General Public License v3.0](./LICENSE).
+
+Copyright (C) 2026 Mohammed Firas
+
+The bundled Fashion-IQ files in `nova/data/` keep their own license.

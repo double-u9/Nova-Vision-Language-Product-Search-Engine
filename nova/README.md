@@ -363,7 +363,11 @@ For GPU FAISS: replace `faiss-cpu` with `faiss-gpu` in requirements.txt.
 
 ## 📄 License
 
-MIT License. See [LICENSE](LICENSE).
+GNU Affero General Public License v3.0. See [LICENSE](../LICENSE).
+
+Copyright (C) 2026 Mohammed Firas
+
+The bundled Fashion-IQ files in `data/` keep their own license.
 
 ---
 
