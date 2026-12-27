@@ -123,3 +123,7 @@ input[type=range]{width:100%;accent-color:var(--uv);margin:6px 0 0}
 
 .results li .sc{white-space:nowrap}
 .three li{transition:border-color .3s}.three li:hover{border-color:var(--coral)}
+.ar{display:flex;align-items:center;gap:10px}
+.auto{font:600 12px SG,sans-serif;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--ink)}
+.auto[aria-pressed=true]{background:var(--uv);border-color:var(--uv);color:#fff}
+.autonote{margin:6px 0 0;font:400 12.5px/1.5 Mono,monospace;color:var(--uv)}

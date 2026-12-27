@@ -84,7 +84,9 @@ REFS.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.
   $('#refs').appendChild(b)});
 // reference image position: its nearest catalog point
 REFS.forEach(r=>{let best=null,bs=-9;items.forEach(it=>{const s=dot(it.v,r.v);if(s>bs){bs=s;best=it}});r.xy=best.xy});
-const rng=$('#alpha');rng.addEventListener('input',()=>{state.a=rng.value/100;update()});
+const rng=$('#alpha'),autoB=$('#auto');let auto=false;
+rng.addEventListener('input',()=>{state.a=rng.value/100;if(auto){auto=false;autoB.setAttribute('aria-pressed','false');$('#autoNote').hidden=true}update()});
+autoB.addEventListener('click',()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto);$('#autoNote').hidden=!auto;update()});
 
 const map=$('#map'),mg=map.getContext('2d');let MW=0,MH=0;
 function mfit(){const d=Math.min(2,devicePixelRatio||1);MW=map.clientWidth;MH=map.clientHeight;map.width=MW*d;map.height=MH*d;mg.setTransform(d,0,0,d,0,0)}
@@ -92,6 +94,7 @@ let cur=null,target=null,anim=0;
 function centroid(v,k){const sc=items.map(it=>[dot(it.v,v),it]).sort((a,b)=>b[0]-a[0]).slice(0,k);let sx=0,sy=0,sw=0;sc.forEach(([s,it])=>{const w=Math.pow(Math.max(s,0),8);sx+=it.xy[0]*w;sy+=it.xy[1]*w;sw+=w});return sw?[sx/sw,sy/sw]:[.5,.5]}
 function update(){
   const has=state.t!=null||state.c!=null||state.p!=null;
+  if(auto){const n=[state.t,state.c,state.p].filter(x=>x!=null).length;state.a=Math.min(.7,Math.max(.3,.3+n/20));rng.value=Math.round(state.a*100)}
   const tv=has?vec(state.t,state.c,state.p):null, iv=REFS[state.ref].v, a=has?state.a:0;
   const q=norm(iv.map((x,i)=>a*(tv?tv[i]:0)+(1-a)*x));
   $('#aOut').textContent=state.a.toFixed(2);

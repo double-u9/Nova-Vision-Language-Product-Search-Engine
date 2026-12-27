@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/is-400i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.c4f27f56.css">
+<link rel="stylesheet" href="site.ecd5e570.css">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
     <ol class="three">
       <li><span class="tag">Text</span><b>Describe it.</b><p>The CLIP text encoder turns your words (up to 77 tokens) into a vector.</p></li>
       <li><span class="tag">Image</span><b>Show it.</b><p>The CLIP image encoder reads a 224×224 photo into the same space.</p></li>
-      <li><span class="tag accent">Hybrid</span><b>Both, weighted.</b><p>α × text + (1 − α) × image, then normalized again. You set α.</p></li>
+      <li><span class="tag accent">Hybrid</span><b>Both, weighted.</b><p>α × text + (1 − α) × image, then normalized again. Set α yourself, or let Nova pick it from how many words you typed.</p></li>
     </ol>
   </div>
 </section>
@@ -61,7 +61,8 @@
         <fieldset><legend>Reference image</legend>
           <div class="refs" id="refs" role="radiogroup" aria-label="Reference image"></div>
         </fieldset>
-        <label class="alpha" for="alpha"><span>α, the text weight</span><output id="aOut">0.50</output></label>
+        <div class="alpha"><label for="alpha">α, the text weight</label><span class="ar"><button type="button" class="auto" id="auto" aria-pressed="false">Auto</button><output id="aOut" for="alpha">0.50</output></span></div>
+        <p class="autonote" id="autoNote" hidden>Auto, like Nova: α = 0.3 + words ÷ 20, kept between 0.3 and 0.7.</p>
         <input id="alpha" type="range" min="0" max="100" value="50">
         <div class="ends" aria-hidden="true"><span>image only</span><span>text only</span></div>
       </div>
@@ -81,16 +82,16 @@
     <h2 id="how-h">Built once.<br><em>Searched in milliseconds.</em></h2>
     <div class="lanes">
       <div class="lane"><p class="lane-t">Offline, once</p>
-        <ol><li><b>Fashion-IQ images</b>dresses, shirts and tops with captions</li><li><b>Preprocess</b>resize to 224×224, CLIP color normalization, drop broken files</li><li><b>Embed</b>CLIP ViT-B/32 image encoder, 512 numbers each, L2-normalized</li><li><b>Index</b>FAISS IVF with 256 clusters, saved to disk with an id map and SQLite metadata</li></ol>
+        <ol><li><b>Fashion-IQ images</b>dresses, shirts and tops with captions</li><li><b>Preprocess</b>resize to 224×224, CLIP color normalization, drop broken files</li><li><b>Embed</b>CLIP ViT-B/32 image encoder, 512 numbers each, L2-normalized</li><li><b>Index</b>a FAISS inner-product index, saved to disk with an id map and SQLite metadata</li></ol>
       </div>
       <div class="lane"><p class="lane-t">Online, per query</p>
-        <ol><li><b>Encode</b>text, image, or the α blend of both</li><li><b>Search</b>FAISS checks the 32 nearest clusters and returns 50 candidates</li><li><b>Join</b>product details come from SQLite, images from the local dataset</li><li><b>Show</b>results in React, with “more like this” and refinement chips</li></ol>
+        <ol><li><b>Encode</b>text, image, or the α blend of both</li><li><b>Search</b>FAISS returns the 50 nearest candidates by inner product</li><li><b>Join</b>product details come from SQLite, images from the local dataset</li><li><b>Show</b>results in React, with “more like this” and refinement chips</li></ol>
       </div>
     </div>
     <dl class="nums">
       <div><dt>512</dt><dd>numbers per product</dd></div>
-      <div><dt>256</dt><dd>FAISS clusters</dd></div>
-      <div><dt>32</dt><dd>clusters checked per query</dd></div>
+      <div><dt>77</dt><dd>tokens at most per text query</dd></div>
+      <div><dt>224</dt><dd>pixels per side for each image</dd></div>
       <div><dt>50</dt><dd>candidates before the top results</dd></div>
     </dl>
     <p class="why">Why normalize? When every vector has length 1, the dot product FAISS computes is exactly the cosine similarity, so “closest” means “most alike in meaning”.</p>
@@ -132,6 +133,6 @@ npm run dev</code></pre>
   <p>Nova by Mohammed Firas, AGPL-3.0. Product data in the project comes from the Fashion-IQ dataset. The garments on this page are drawn shapes, not product photos.</p>
   <p>Fonts: Instrument Serif, Space Grotesk and JetBrains Mono, SIL OFL.</p>
 </footer>
-<script src="site.f8bc971e.js" defer></script>
+<script src="site.1901c2fd.js" defer></script>
 </body>
 </html>
