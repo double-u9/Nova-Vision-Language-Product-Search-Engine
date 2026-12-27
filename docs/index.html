@@ -2,111 +2,136 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova · search by words, by picture, or both</title>
-<meta name="description" content="Nova is a local-first product search engine. CLIP reads words and pictures into one space, FAISS finds the nearest pieces.">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23221b16'/%3E%3Ctext x='30' y='46' font-size='40' text-anchor='middle' fill='%23f1e7d8' font-family='Georgia,serif' font-style='italic'%3EN%3C/text%3E%3Ccircle cx='50' cy='44' r='4' fill='%23c4572e'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova · search clothes with words, pictures, or both</title>
+<meta name="description" content="Nova is a local product search engine built on CLIP and FAISS. Search by text, by a reference image, or by a blend of both.">
+<meta name="theme-color" content="#f4f3ef">
+<meta property="og:title" content="Nova · vision-language product search">
+<meta property="og:description" content="CLIP + FAISS search over a fashion catalog, running on localhost.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/is-400i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.c4f27f56.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="mast">
-  <a class="logo" href="#">Nova<i></i></a>
-  <span class="issue">No. 01 · The search issue</span>
-  <nav><a href="#dial">Fusion</a><a href="#ways">Ways in</a><a href="#inside">Inside</a><a href="#run">Run</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Nova</a>
+  <nav aria-label="Sections"><a href="#try">Try it</a><a href="#how">How</a><a href="#run">Run</a></nav>
 </header>
+<main id="main">
 
-<main>
-  <section class="cover">
-    <div class="cover-left">
-      <p class="eyebrow">Vision–language product search · runs on localhost</p>
-      <h1>Describe it.<br>Show it.<br><em>Or both.</em></h1>
-      <p class="dek">Nova puts words and pictures in the same space. A sentence, a photo, or a sentence with a photo all become one 512-number vector, and the catalog answers with the nearest pieces.</p>
-      <div class="cta">
-        <a class="btn solid" href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">Read the code</a>
-        <a class="btn ghost" href="#run">Run it locally</a>
-      </div>
-    </div>
-    <figure class="cover-shot">
-      <img src="img/nova-home.webp" width="1400" height="875" alt="The Nova landing page: a large serif headline and a single search bar with suggestion chips">
-      <figcaption>The Nova app, landing page.</figcaption>
-    </figure>
-  </section>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker">Vision&#8209;language search · CLIP + FAISS</p>
+    <h1 id="hero-h">Find the shirt<br><em>you can only describe.</em></h1>
+    <p class="lead">Nova puts every product photo and every search into the same 512&#8209;number space. Type “red striped shirt”, drop in a photo, or blend the two, and Nova returns the nearest products from a local fashion catalog. No cloud, all on localhost.</p>
+    <p class="cta"><a class="btn dark" href="#try">Try the blend</a><a class="btn" href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">Source on GitHub</a></p>
+  </div>
+  <p class="hero-note" aria-hidden="true">Each dot is a product. Move over them.</p>
+</section>
 
-  <section id="dial" class="dial">
-    <div class="dial-copy">
-      <p class="kicker">Feature · The fusion dial</p>
-      <h2>How much should the words count?</h2>
-      <p>When a query has both a sentence and a reference image, Nova mixes the two vectors: <code>α · text + (1 − α) · image</code>. Left on auto, α follows the length of the sentence. A two-word hint leans on the picture; a full description leans on the words. It never goes below 0.3 or above 0.7.</p>
-      <p class="fine">This panel runs the same rule in your browser. It does not search anything.</p>
-    </div>
-    <div class="dial-box">
-      <label for="prompt">Your words</label>
-      <input id="prompt" type="text" value="red t-shirt" autocomplete="off" spellcheck="false">
-      <label class="tog"><input id="hasImg" type="checkbox" checked> <span>plus a reference image</span></label>
-      <div class="meter">
-        <div class="bar"><span id="tBar"></span><span id="iBar"></span></div>
-        <div class="legend"><span>words <b id="tPct">45%</b></span><span>picture <b id="iPct">55%</b></span></div>
-      </div>
-      <p class="readout">α = <b id="alpha">0.40</b> · <span id="words">2 words</span> · <span id="mode">hybrid</span></p>
-      <div class="vec" aria-hidden="true">
-        <div class="row"><span>text</span><div id="vT"></div></div>
-        <div class="row"><span>image</span><div id="vI"></div></div>
-        <div class="row fused"><span>query</span><div id="vQ"></div></div>
-      </div>
-      <p class="fine">Bars show an illustrative 32-number slice, not real CLIP output.</p>
-    </div>
-  </section>
-
-  <section id="ways" class="ways">
-    <p class="kicker center">Four ways in</p>
-    <div class="cols">
-      <article><span class="num">I</span><h3>Text</h3><p>“wide-leg trousers, charcoal”. The sentence goes through CLIP’s text encoder.</p></article>
-      <article><span class="num">II</span><h3>Image</h3><p>Drop in a photo. CLIP’s image encoder places it next to the pieces that look like it.</p></article>
-      <article><span class="num">III</span><h3>Hybrid</h3><p>A photo plus a nudge, like “but in red”. The two vectors are blended by α.</p></article>
-      <article><span class="num">IV</span><h3>More like this</h3><p>Start from a result and ask for its neighbours. Refinement chips can be toggled or removed.</p></article>
-    </div>
-  </section>
-
-  <section id="inside" class="inside">
-    <div class="inside-head">
-      <p class="kicker">Inside the machine</p>
-      <h2>Five stops between a query and a page of results.</h2>
-    </div>
-    <ol class="route">
-      <li><b>React + Vite</b><span>The front end on 127.0.0.1:3000 sends a text, image, hybrid or similar-item request.</span></li>
-      <li><b>FastAPI</b><span>The back end on 127.0.0.1:5000, with <code>/health</code>, <code>/metrics</code> and <code>/docs</code>.</span></li>
-      <li><b>CLIP ViT-B/32</b><span>Encodes the query into 512 numbers and normalises it for inner-product search.</span></li>
-      <li><b>FAISS</b><span>A prebuilt index, searched by inner product, returns the nearest candidates.</span></li>
-      <li><b>SQLite + local images</b><span>Product ids become metadata and image paths served from the dataset folder.</span></li>
+<section class="modes" aria-labelledby="modes-h">
+  <div class="wrap">
+    <h2 id="modes-h">Three ways to ask.</h2>
+    <ol class="three">
+      <li><span class="tag">Text</span><b>Describe it.</b><p>The CLIP text encoder turns your words (up to 77 tokens) into a vector.</p></li>
+      <li><span class="tag">Image</span><b>Show it.</b><p>The CLIP image encoder reads a 224×224 photo into the same space.</p></li>
+      <li><span class="tag accent">Hybrid</span><b>Both, weighted.</b><p>α × text + (1 − α) × image, then normalized again. You set α.</p></li>
     </ol>
-    <div class="drawer">
-      <h3>Behind the search</h3>
-      <p>An insight drawer in the app shows the query mode, how long it took, how many results came back and whether the catalog is healthy, so you can see why a result appeared.</p>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="run" class="run">
-    <h2>Run it</h2>
-    <p>Needs Node.js 20+, Python 3.11 or 3.12, Git and Git LFS. The FAISS index is stored with LFS, so install it before cloning.</p>
-<pre><code>git lfs install
+<section class="try" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <p class="kicker">Hands-on</p>
+    <h2 id="try-h">Blend a sentence<br><em>with a picture.</em></h2>
+    <p class="lead">This is a small toy model of the idea, running in your browser. The catalog is drawn, the vectors are hand-made from color, type and pattern, so no real CLIP runs here. The math for the blend is the same one Nova uses.</p>
+    <noscript><p class="lead"><b>The hands-on part needs JavaScript.</b> Everything else on this page reads fine without it.</p></noscript>
+    <div class="lab">
+      <div class="ctrl">
+        <fieldset><legend>Text query</legend>
+          <div class="chips" id="cColor" role="group" aria-label="Color"></div>
+          <div class="chips" id="cPat" role="group" aria-label="Pattern"></div>
+          <div class="chips" id="cType" role="group" aria-label="Type"></div>
+          <p class="said" id="said" aria-live="polite"></p>
+        </fieldset>
+        <fieldset><legend>Reference image</legend>
+          <div class="refs" id="refs" role="radiogroup" aria-label="Reference image"></div>
+        </fieldset>
+        <label class="alpha" for="alpha"><span>α, the text weight</span><output id="aOut">0.50</output></label>
+        <input id="alpha" type="range" min="0" max="100" value="50">
+        <div class="ends" aria-hidden="true"><span>image only</span><span>text only</span></div>
+      </div>
+      <div class="view">
+        <canvas id="map" aria-label="Map of the toy catalog, with the query and its nearest products"></canvas>
+        <div class="key" aria-hidden="true"><span><i class="k t"></i>text</span><span><i class="k i"></i>image</span><span><i class="k q"></i>blend</span></div>
+      </div>
+    </div>
+    <h3 class="res-h">Top 5 by cosine similarity</h3>
+    <ol class="results" id="results" aria-live="polite"></ol>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="kicker">Under the hood</p>
+    <h2 id="how-h">Built once.<br><em>Searched in milliseconds.</em></h2>
+    <div class="lanes">
+      <div class="lane"><p class="lane-t">Offline, once</p>
+        <ol><li><b>Fashion-IQ images</b>dresses, shirts and tops with captions</li><li><b>Preprocess</b>resize to 224×224, CLIP color normalization, drop broken files</li><li><b>Embed</b>CLIP ViT-B/32 image encoder, 512 numbers each, L2-normalized</li><li><b>Index</b>FAISS IVF with 256 clusters, saved to disk with an id map and SQLite metadata</li></ol>
+      </div>
+      <div class="lane"><p class="lane-t">Online, per query</p>
+        <ol><li><b>Encode</b>text, image, or the α blend of both</li><li><b>Search</b>FAISS checks the 32 nearest clusters and returns 50 candidates</li><li><b>Join</b>product details come from SQLite, images from the local dataset</li><li><b>Show</b>results in React, with “more like this” and refinement chips</li></ol>
+      </div>
+    </div>
+    <dl class="nums">
+      <div><dt>512</dt><dd>numbers per product</dd></div>
+      <div><dt>256</dt><dd>FAISS clusters</dd></div>
+      <div><dt>32</dt><dd>clusters checked per query</dd></div>
+      <div><dt>50</dt><dd>candidates before the top results</dd></div>
+    </dl>
+    <p class="why">Why normalize? When every vector has length 1, the dot product FAISS computes is exactly the cosine similarity, so “closest” means “most alike in meaning”.</p>
+  </div>
+</section>
+
+<section class="run" id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <p class="kicker">Run it</p>
+    <h2 id="run-h">Three commands<br><em>on your own machine.</em></h2>
+    <p class="lead">You need Git LFS (the FAISS index is stored with it), Python 3.11 or 3.12, and Node.js LTS. The first start is slow because it sets up Python and downloads the CLIP weights.</p>
+    <div class="term"><div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><code><span class="c"># macOS / Linux (on Windows cmd the same, npm.cmd in PowerShell)</span>
+git lfs install
 git clone https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine.git
 cd Nova-Vision-Language-Product-Search-Engine
 npm install
 npm run setup:python
 npm run dev</code></pre>
-    <p class="fine">On Windows PowerShell, use <code>npm.cmd</code> in place of <code>npm</code>. The first run creates a Python environment and downloads the CLIP weights, so it takes a while. Then open 127.0.0.1:3000.</p>
-  </section>
-
-  <section class="credits">
-    <h3>Credits</h3>
-    <p>Product images and metadata come from the FashionIQ dataset. CLIP is by OpenAI, FAISS is by Meta AI Research. Nova is built by Mohammed Firas and released under AGPL-3.0.</p>
-  </section>
+      <button class="copy" type="button" data-copy>Copy</button>
+    </div>
+    <p class="lead small">Then open the app at 127.0.0.1:3000. The API runs at 127.0.0.1:5000, with docs at /docs.</p>
+    <table class="api">
+      <caption>API</caption>
+      <tbody>
+        <tr><th scope="row">POST /search/text</th><td>text only</td></tr>
+        <tr><th scope="row">POST /search/image</th><td>image only</td></tr>
+        <tr><th scope="row">POST /search/hybrid</th><td>text + image</td></tr>
+        <tr><th scope="row">POST /search/similar</th><td>more like a product id</td></tr>
+        <tr><th scope="row">GET /health</th><td>startup status</td></tr>
+        <tr><th scope="row">GET /metrics</th><td>requests and latency</td></tr>
+      </tbody>
+    </table>
+    <p class="cta"><a class="btn dark" href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">Source on GitHub</a><a class="btn" href="https://double-u9.github.io/double-u9/">More by Mohammed Firas</a></p>
+  </div>
+</section>
 </main>
-
-<footer>
-  <span>Nova · Vision–Language Product Search Engine</span>
-  <a href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">github.com/double-u9/Nova-Vision-Language-Product-Search-Engine</a>
+<footer class="foot">
+  <p>Nova by Mohammed Firas, AGPL-3.0. Product data in the project comes from the Fashion-IQ dataset. The garments on this page are drawn shapes, not product photos.</p>
+  <p>Fonts: Instrument Serif, Space Grotesk and JetBrains Mono, SIL OFL.</p>
 </footer>
-<script src="script.js"></script>
+<script src="site.f8bc971e.js" defer></script>
 </body>
 </html>
