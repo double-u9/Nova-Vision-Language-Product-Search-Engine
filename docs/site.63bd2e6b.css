@@ -37,9 +37,9 @@ h2{font-size:clamp(44px,11vw,104px)}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-in{position:relative;max-width:1240px;margin:0 auto;padding:0 22px;width:100%;pointer-events:none}
 .hero-in a{pointer-events:auto}
-.hero h1{font-size:clamp(56px,14.5vw,150px);line-height:.92;margin-bottom:.3em}
+.hero h1{max-width:5.4em;font-size:clamp(56px,14.5vw,150px);line-height:.92;margin-bottom:.3em}
 .hero h1 em{display:inline-block}
-.hero .lead{color:#3c3a36;font-size:18px;background:linear-gradient(90deg,rgba(244,243,239,.92),rgba(244,243,239,.7));border-radius:10px;padding:4px 0}
+.hero .lead{color:#3c3a36;font-size:18px;max-width:46ch}
 .hero-note{position:absolute;right:22px;top:84px;margin:0;font:400 12px Mono,monospace;color:var(--mute)}
 @media (max-width:600px){.hero-note{display:none}}
 

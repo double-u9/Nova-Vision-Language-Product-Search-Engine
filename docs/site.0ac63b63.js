@@ -46,7 +46,7 @@ if(sky){
   function frame(t){
     if(visible){
     tm=reduce?0:t/1000;g.clearRect(0,0,W,H);
-    const wide=W>900,S=wide?Math.min(W*.62,H*1.15):Math.min(W*.95,H*.38),cx=wide?W*.7:W*.52,cy=wide?H*.5:H*.18,rot=tm*.025,fade=wide?1:.55;
+    const wide=W>900,S=wide?Math.min(W*.5,H*1.0):Math.min(W*.95,H*.38),cx=wide?W*.75:W*.52,cy=wide?H*.5:H*.18,rot=tm*.025,fade=wide?1:.55;
     const pts=items.map(it=>{const x=(it.xy[0]-.5),y=(it.xy[1]-.5),cr=Math.cos(rot),sr=Math.sin(rot);
       const px=cx+(x*cr-y*sr)*S+Math.sin(tm*.6+it.ph)*4*it.z,py=cy+(x*sr+y*cr)*S*.8+Math.cos(tm*.5+it.ph)*4*it.z;
       return [px,py,it]});
@@ -55,7 +55,7 @@ if(sky){
     g.lineWidth=1;
     near.forEach(([d,p],i)=>{g.strokeStyle='rgba(75,43,255,'+(.55-i*.1)+')';g.beginPath();g.moveTo(mx,my);g.lineTo(p[0],p[1]);g.stroke()});
     const at=new Map(pts.map(p=>[p[2],p]));g.strokeStyle='rgba(18,18,18,.08)';g.lineWidth=1;g.beginPath();pts.forEach(([x,y,it])=>it.nb.forEach(o=>{const q=at.get(o);g.moveTo(x,y);g.lineTo(q[0],q[1])}));g.stroke();
-    pts.forEach(([x,y,it])=>{const r=2+it.z*3.2;g.beginPath();g.arc(x,y,r,0,6.2832);g.fillStyle=COLORS[it.c][1];g.globalAlpha=(.35+it.z*.55)*fade;g.fill();if(it.c===3){g.strokeStyle='rgba(0,0,0,.35)';g.stroke()}});
+    pts.forEach(([x,y,it])=>{const r=2+it.z*3.2;g.beginPath();g.arc(x,y,r,0,6.2832);g.fillStyle=COLORS[it.c][1];g.globalAlpha=(.35+it.z*.55)*fade*(wide?Math.min(1,Math.max(.12,(x-W*.5)/(W*.12))):1);g.fill();if(it.c===3){g.strokeStyle='rgba(0,0,0,.35)';g.stroke()}});
     g.globalAlpha=1;
     if(near.length){const p=near[0][1];g.beginPath();g.arc(p[0],p[1],11,0,6.2832);g.strokeStyle='#ff5a36';g.lineWidth=2;g.stroke();
       g.font='12px Mono, monospace';const label=name(p[2]);const tw=g.measureText(label).width;const lx=Math.min(W-tw-18,p[0]+16),ly=p[1]-14;
